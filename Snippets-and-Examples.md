@@ -4,8 +4,8 @@
 [gdscript style]
 
 func sign_in():
-  Supabase.auth.connect("signed_in", self, "_on_signed_in")
-  Supabase.auth.sign_in(user_mail, user_pwd)
+	Supabase.auth.connect("signed_in",Callable(self, "_on_signed_in"))
+	Supabase.auth.sign_in(email, password)
 
 func _on_signed_in(user : SupabaseUser):
   print("Successfully signed as ", user)
@@ -79,17 +79,20 @@ print(task.data, " ", task.error)
 ### Insert events
 ```gdscript
 var client : RealtimeClient
+var channelX = RealtimeChannel
 
 func get_insert():
-  client = Supabase.realtime.client()
-  client.connect("connected", self, "_on_connected")
-  client.connect_client()
+	client.connected.connect(Callable(self, "_on_connected"))
+	client.channel("public","crops_price")
+	client.connect_client()
   
 func _on_connected():
-  var channel : RealtimeChannel = client.channel("public", "test-table").connect("insert", self, "_on_insert").subscribe()
+	channelX = client.channel("public", "test_table")
+	channelX.insert.connect(Callable(self,"_on_insert"))
+	channelX.subscribe()
 
 func _on_insert(new_record : Dictionary, channel : RealtimeChannel):
-    print("New Record inserted ", json_parse(new_record), " on ", channel.topic)
+	print("New Record inserted ", JSON.stringify(new_record), " on ", channel.topic)
 ```
 
 <br/>
