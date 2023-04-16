@@ -83,7 +83,6 @@ var channelX = RealtimeChannel
 
 func get_insert():
 	client.connected.connect(Callable(self, "_on_connected"))
-	client.channel("public","crops_price")
 	client.connect_client()
   
 func _on_connected():
