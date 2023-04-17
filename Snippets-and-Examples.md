@@ -78,7 +78,6 @@ print(task.data, " ", task.error)
 # Realtime
 ### Insert events
 ```gdscript
-[On Insert]
 var client : RealtimeClient
 var channelX = RealtimeChannel
 
@@ -94,6 +93,7 @@ func _on_connected():
 func _on_insert(new_record : Dictionary, channel : RealtimeChannel):
 	print("New Record inserted ", JSON.stringify(new_record), " on ", channel.topic)
 ```
+### Update events with Filter
 ```gdscript
 [On Update with Filter]
 var client : RealtimeClient
@@ -110,6 +110,7 @@ func _on_connected():
 
 func _on_update(old_record : Dictionary, new_record : Dictionary, channel : RealtimeChannel):
 	print("New Record updated from ", JSON.stringify(old_record), "to ", JSON.stringify(new_record), " on ", channel.topic)
+```
 <br/>
 
 # Storage
