@@ -2,6 +2,7 @@
 ### Sign in 
 ```gdscript
 [gdscript style]
+[GODOT 4]
 
 func sign_in():
 	Supabase.auth.connect("signed_in",Callable(self, "_on_signed_in"))
@@ -78,6 +79,7 @@ print(task.data, " ", task.error)
 # Realtime
 ### Insert events
 ```gdscript
+[GODOT 4]
 var client : RealtimeClient
 var channelX = RealtimeChannel
 
@@ -95,7 +97,7 @@ func _on_insert(new_record : Dictionary, channel : RealtimeChannel):
 ```
 ### Update events with Filter
 ```gdscript
-[On Update with Filter]
+[GODOT 4]
 var client : RealtimeClient
 var channelX = RealtimeChannel
 
